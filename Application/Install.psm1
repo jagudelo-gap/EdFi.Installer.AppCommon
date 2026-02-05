@@ -327,7 +327,7 @@ function Install-EdFiApplicationIntoIIS {
 
         # Optionally reqiure specific dotnet version.
         [string]
-        $DotNetVersion = "8.0.0"
+        $DotNetVersion = "10.0.0"
     )
     $configuration = @{
         SourceLocation = $SourceLocation
@@ -545,7 +545,7 @@ function Add-SqlLogins {
         }
         if($DbConnectionInfo.UseIntegratedSecurity -and -not $DbConnectionInfo.ContainsKey("Username")){
             $DbConnectionInfo.Username = "IIS APPPOOL\$DefaultIntegratedSecurityUsername"
-        } 
+        }
         Add-SqlServerLogin $DbConnectionInfo
     }
 }
